@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hey ❤️ I have a surprise…</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Sacramento&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#ffe4ec; --bg2:#fff6d8; --bg3:#e9f7ff; --pink:#ff4d84; --deep:#ff1f6d; --ink:#3a3a3a; --muted:#666; --card:#ffffffaa;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0; font-family:Poppins, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--ink); overflow:hidden; -webkit-tap-highlight-color:transparent;
+      background: radial-gradient(1200px 800px at 10% 10%, var(--bg1), transparent),
+                 radial-gradient(1000px 700px at 90% 20%, var(--bg2), transparent),
+                 radial-gradient(900px 900px at 50% 100%, var(--bg3), transparent),
+                 #fff;
+      animation: bgFloat 18s ease-in-out infinite alternate;
+    }
+    @keyframes bgFloat{0%{background-position:0 0, 0 0, 0 0}100%{background-position:30px -20px, -40px 30px, 20px -30px}}
+
+    /* Floating hearts background */
+    .heart{position:fixed; left:var(--x); bottom:-40px; font-size:var(--s); filter:drop-shadow(0 6px 8px #0002); opacity:.85; animation: rise var(--d) linear var(--delay) infinite; pointer-events:none}
+    @keyframes rise{to{transform:translateY(-120vh) rotate(15deg); opacity:0}}
+
+    /* Layout */
+    .wrap{position:relative; height:100%; width:100%; display:grid; place-items:center;}
+    .card{width:min(720px, 92vw); padding:28px 22px; border-radius:28px; background:var(--card); backdrop-filter: blur(8px); box-shadow:0 20px 60px #00000020;}
+    .h1{font-weight:800; font-size:clamp(26px, 7vw, 48px); line-height:1.1; letter-spacing:-.5px; margin:6px 0 14px}
+    .script{font-family:Sacramento, cursive; font-size:clamp(30px, 10vw, 64px); color:var(--deep); margin:0 0 6px}
+    .muted{color:var(--muted); font-size:clamp(12px, 2.8vw, 14px)}
+
+    .msg{min-height:84px; font-size:clamp(16px, 4.5vw, 22px)}
+    .reveal{display:none; margin-top:8px}
+    .reveal.show{display:block}
+
+    .btn{appearance:none; border:0; padding:14px 20px; border-radius:16px; background:linear-gradient(135deg, var(--pink), var(--deep)); color:#fff; font-weight:700; letter-spacing:.2px; cursor:pointer; box-shadow:0 10px 20px #ff1f6d35; transition: transform .08s ease, box-shadow .2s ease;}
+    .btn:active{transform:translateY(1px); box-shadow:0 6px 12px #ff1f6d35}
+    .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+
+    /* Pune skyline */
+    .skyline{width:100%; height:auto; margin:10px 0 0}
+    .city{stroke:#ff6a9f; stroke-width:2; fill:none}
+    .sun{fill:#ffd173}
+
+    .controls{display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:16px}
+    .toggle{display:flex; align-items:center; gap:8px; font-size:14px}
+    .hint{font-size:13px}
+
+    /* Confetti canvas sits on top */
+    #confetti{position:fixed; inset:0; pointer-events:none}
+
+    /* Footer */
+    .foot{position:fixed; left:0; right:0; bottom:10px; text-align:center; font-size:12px; color:#888}
+
+    /* Small helper badges */
+    .pill{display:inline-block; padding:6px 10px; border-radius:999px; background:#fff; color:#ff2d74; font-weight:700; font-size:12px; box-shadow:0 6px 18px #00000012}
+  </style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+
+  <!-- floating hearts (generated later too) -->
+  <div id="hearts"></div>
+
+  <div class="wrap">
+    <section class="card" aria-live="polite">
+      <p class="script" id="hi">Hey Sona…</p>
+      <h1 class="h1"><span class="pill">surprise</span> incoming 💌</h1>
+      <div class="msg" id="type"></div>
+      <div class="reveal" id="reveal">
+        <svg class="skyline" viewBox="0 0 640 220" aria-hidden="true">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="#ff8fb3" offset="0"/>
+              <stop stop-color="#ff3e86" offset="1"/>
+            </linearGradient>
+          </defs>
+          <circle class="sun" cx="520" cy="60" r="28"/>
+          <path class="city" d="M0 200 H80 V140 H110 V200 H140 V120 H180 V200 H220 V90 H260 V200 H300 V110 H340 V200 H380 V70 H420 V200 H470 V130 H510 V200 H560 V150 H600 V200 H640" />
+          <text x="24" y="60" fill="url(#g)" font-size="44" font-weight="800" font-family="Poppins">I’m in PUNE</text>
+        </svg>
+        <p style="margin:6px 0 0; font-weight:600; font-size:clamp(18px,5vw,24px); color:#ff2d74">Only to meet <span id="you">YOU</span> 🥰</p>
+        <p style="color:#826ff0">ओढ़ के धानी रीत कि चादर आया तेरे शहर में राँझा तेरा....!!</p>
+      </div>
+
+      <div class="controls">
+        <div class="row">
+          <button class="btn" id="start">Surprise 🤔</button>
+          <button class="btn" id="boom" style="display:none">Tap to reveal 🎉</button>
+        </div>
+        <label class="toggle"><input type="checkbox" id="sound">
+        </label>
+      </div>
+    </section>
+  </div>
+
+  <p class="foot">Made with ❤️ just for you</p>
+
+  <audio id="bgm" preload="auto">
+    <source src="https://cdn.pixabay.com/download/audio/2021/09/16/audio_5b8dcbd3b6.mp3?filename=love-memories-12448.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // ===== Utils =====
+    const $ = (q)=>document.querySelector(q);
+    const params = new URLSearchParams(location.search);
+    const name = params.get('name');
+    if(name){ $('#you').textContent = name.trim(); $('#hint').style.display='none'; $('#hi').textContent = `Hey ${name.trim()}…`; }
+
+    // ===== Typewriter =====
+    const lines = [
+      "Guess what......",
+      "I’m not just texting you…",
+      "I travelled all the way",
+      "and I’m right here in",
+    ];
+    const typeEl = $('#type');
+    let li=0, ci=0, typing=false, timer;
+
+    function typeLine(text, cb){
+      typing=true; typeEl.textContent=''; ci=0;
+      timer = setInterval(()=>{
+        typeEl.textContent = text.slice(0, ci++) + (ci%2?"|":"");
+        if(ci>text.length){ clearInterval(timer); typing=false; setTimeout(cb, 600); }
+      }, 40);
+    }
+
+    function playSequence(){
+      $('#start').style.display='none';
+      typeLine(lines[0],()=>{
+        typeLine(lines[1],()=>{
+          typeLine(lines[2],()=>{
+            typeLine(lines[3],()=>{
+              $('#boom').style.display='inline-block';
+            });
+          });
+        });
+      });
+    }
+    const hearts = ["💗","💖","💘","💝","💓","🩷"]; const heartsHost = $('#hearts');
+    function spawnHeart(){
+      const h = document.createElement('div'); h.className='heart';
+      const s = 14 + Math.random()*30;
+      h.style.setProperty('--x', (Math.random()*100)+'vw');
+      h.style.setProperty('--s', s+'px');
+      h.style.setProperty('--d', (8+Math.random()*10)+'s');
+      h.style.setProperty('--delay', (-Math.random()*10)+'s');
+      h.textContent = hearts[(Math.random()*hearts.length)|0];
+      heartsHost.appendChild(h);
+      setTimeout(()=>h.remove(), 20000);
+    }
+    for(let i=0;i<24;i++) spawnHeart();
+    setInterval(spawnHeart, 900);
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    let W, H; function size(){ W=canvas.width=innerWidth; H=canvas.height=innerHeight } size(); addEventListener('resize', size);
+    const pieces = []; const COLORS=['#ff5da2','#ffd166','#95e1ff','#c3f584','#b388ff'];
+    function addConfetti(n=160){ for(let i=0;i<n;i++){ pieces.push({x:Math.random()*W, y:-20-Math.random()*H, r:4+Math.random()*6, c:COLORS[(Math.random()*COLORS.length)|0], s:1+Math.random()*2, a:Math.random()*Math.PI}); } }
+    function drawConfetti(){ ctx.clearRect(0,0,W,H); for(const p of pieces){ p.y += p.s*2; p.x += Math.sin(p.a+=.03)*1.2; ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.a); ctx.fillStyle=p.c; ctx.fillRect(-p.r*.7,-p.r*.2,p.r,p.r*.4); ctx.restore(); }
+      // remove pieces below
+      for(let i=pieces.length-1;i>=0;i--) if(pieces[i].y>H+40) pieces.splice(i,1);
+      requestAnimationFrame(drawConfetti);
+    }
+    drawConfetti();
+
+    // ===== Audio toggle =====
+    const bgm = document.getElementById('bgm');
+    $('#sound').addEventListener('change', e=>{ if(e.target.checked){ bgm.currentTime=0; bgm.play().catch(()=>{}); } else { bgm.pause(); } });
+
+    // ===== Buttons =====
+    $('#start').addEventListener('click', playSequence);
+    $('#boom').addEventListener('click', ()=>{
+      $('#boom').style.display='none';
+      $('#reveal').classList.add('show');
+      addConfetti(380);
+      for(let i=0;i<30;i++) setTimeout(()=>spawnHeart(), i*120);
+      // dramatic final line
+      typeLine((name?`${name}, `:'')+"look around… I’m here!", ()=>{});
+      // vibey subtitle change
+      $('#subtitle').textContent = 'psst… turn around ✨';
+    });
+    // Accessibility: allow Enter/Space to start
+    addEventListener('keydown', e=>{
+      if((e.key==='Enter' || e.key===' ') && $('#start').style.display!=='none'){ e.preventDefault(); $('#start').click(); }
+    });
+  </script>
+</body>
+</html>
